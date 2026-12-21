@@ -38,7 +38,7 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","main.dart.461f4ce9.wasm":"461f4ce92437eef4568d32e5ab5db822aaf4ff2d6b24060b62201cf65b7cf9de"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.461f4ce9.wasm","jsSupportRuntimePath":"main.dart.98bf46cd.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.b83f30a6.js"}],"useLocalCanvasKit":true,"assetManifest":"AssetManifest.bin.b44988fd.json","fontManifest":"FontManifest.92543868.json","extraAssets":{"NOTICES":"NOTICES.4d1e678f","fonts/MaterialIcons-Regular.otf":"fonts/MaterialIcons-Regular.a4b04384.otf","fonts/fallback/Roboto-Regular.ttf":"fonts/fallback/Roboto-Regular.79e85140.ttf","shaders/ink_sparkle.frag":"shaders/ink_sparkle.2dca5ab9.frag","shaders/stretch_effect.frag":"shaders/stretch_effect.ab412f07.frag","FontManifest.json":"FontManifest.92543868.json","AssetManifest.bin":"AssetManifest.b54fa784.bin"}};
+_flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","main.dart.2249af3e.wasm":"2249af3e72bdd29fd9f0325de36902be17be18b23ac6fc4387e81a892fce299d"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.2249af3e.wasm","jsSupportRuntimePath":"main.dart.452ea3ef.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.7caa2138.js"}],"useLocalCanvasKit":true,"assetManifest":"AssetManifest.bin.94a8cde9.json","fontManifest":"FontManifest.4f601c9a.json","extraAssets":{"NOTICES":"NOTICES.4d1e678f","fonts/MaterialIcons-Regular.otf":"fonts/MaterialIcons-Regular.0ba06009.otf","fonts/fallback/Roboto-Regular.ttf":"fonts/fallback/Roboto-Regular.79e85140.ttf","shaders/ink_sparkle.frag":"shaders/ink_sparkle.2dca5ab9.frag","shaders/stretch_effect.frag":"shaders/stretch_effect.ab412f07.frag","FontManifest.json":"FontManifest.4f601c9a.json","AssetManifest.bin":"AssetManifest.a52db734.bin"}};
 _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{"builtins":["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11])));
 
 
@@ -47,4 +47,11 @@ _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,
 // velha do site no navegador mesmo apagando cookies, e o desktop
 // continuava abrindo com dock de celular. A limpeza do registro antigo
 // fica no index.html.
-_flutter.loader.load();
+// Wasm tambem no Safari 26.2+ e Firefox 147+, opt-in do
+// Flutter 3.50: sem isto eles caiam no JavaScript mais lento.
+// Navegador sem WasmGC continua caindo sozinho para o JS.
+_flutter.loader.load({
+  config: {
+    wasmAllowList: { blink: true, webkit: true, gecko: true },
+  },
+});

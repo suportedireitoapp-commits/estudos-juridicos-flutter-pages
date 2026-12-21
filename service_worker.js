@@ -4,7 +4,11 @@
 // Navegacao sempre pela rede primeiro, para nao prender versao velha.
 // Arquivo com hash de conteudo fica em cache imutavel.
 // API, login e qualquer metodo diferente de GET nunca entram em cache.
-const VERSAO = 'estudos-v1-20261219';
+const VERSAO = 'estudos-v2-20261221';
+// Teto do cache do service worker: arquivo grande fica so no
+// cache HTTP imutavel, sem duplicar centenas de MB de mapas,
+// audio e catalogos na cota do navegador.
+const TETO_CACHE_BYTES = 2 * 1024 * 1024;
 const CACHE = VERSAO + '-estatico';
 const CASCA = [
   './',
@@ -47,6 +51,7 @@ self.addEventListener('message', (event) => {
 });
 
 function ehImutavel(url) {
+  if (/\.(mp3|mp4|m4a|ndjson)$/.test(url.pathname)) return false;
   return url.pathname.includes('/assets/') ||
     /\/main\.dart\.[a-f0-9]{8}\.(js|mjs|wasm)$/.test(url.pathname);
 }
@@ -63,6 +68,8 @@ function ehEstatico(url) {
 
 async function guardar(request, response) {
   if (!response || !response.ok || response.type === 'opaque') return response;
+  const tamanho = Number(response.headers.get('content-length') || 0);
+  if (tamanho > TETO_CACHE_BYTES) return response;
   const cache = await caches.open(CACHE);
   await cache.put(request, response.clone());
   return response;
