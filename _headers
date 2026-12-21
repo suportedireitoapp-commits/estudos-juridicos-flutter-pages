@@ -43,10 +43,10 @@
   Content-Type: application/xml; charset=utf-8
 
 /main.dart.*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache, must-revalidate
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /canvaskit/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
@@ -56,3 +56,15 @@
 
 /favicon.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/leis/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Type: text/html; charset=utf-8
+
+/blog/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Type: text/html; charset=utf-8
+
+/planos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Type: text/html; charset=utf-8
