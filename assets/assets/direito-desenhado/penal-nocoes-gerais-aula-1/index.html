@@ -37,7 +37,7 @@ body{
 header{
   position:fixed;inset:0 0 auto 0;z-index:40;height:60px;
   display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;
-  padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+  padding:8px max(12px,env(safe-area-inset-right,0px)) 8px calc(64px + env(safe-area-inset-left,0px));
   background:linear-gradient(180deg,rgba(18,27,40,.97),rgba(12,17,24,.94));
   backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,216,77,.22);
   box-shadow:0 10px 28px rgba(0,0,0,.28);
@@ -49,7 +49,7 @@ header{
 .head-mid{min-width:0;text-align:left}
 .head-mid b{color:var(--yellow);font-size:15px;display:block;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .head-mid span{color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-#headInfo{flex:none;text-align:right;color:var(--muted);font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;
+#headInfo{flex:none;text-align:left;color:var(--muted);font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;
   padding-left:12px;border-left:1px solid var(--line)}
 #headInfo b{color:var(--ink);font-size:13px;display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 #btnPartes{
@@ -99,7 +99,7 @@ main{max-width:620px;margin:0 auto;padding:56px 16px calc(30px + 45dvh)}
 .lines{font-family:Caveat,cursive;font-size:clamp(25px,6.6vw,33px);line-height:1.28;font-weight:700}
 .lines .ln{display:block;margin:2px 0}
 /* texto nasce atras da ponta: mascara progressiva, sem palavra inteira surgindo */
-.w{opacity:0;display:inline-block;clip-path:inset(-25% 103% -30% -3%)}
+.w{opacity:0;display:inline-block;clip-path:inset(-48% 112% -48% -14%)}
 .tag{transition:opacity .3s}
 .draw{width:min(92%,520px);height:auto;display:block;margin:8px auto 2px}
 .draw text{font-family:Caveat,cursive;font-weight:700}
@@ -215,6 +215,187 @@ main{max-width:620px;margin:0 auto;padding:56px 16px calc(30px + 45dvh)}
 #chapterCard .ct,#chapterCard .ck,#chapterCard .cs{width:100%}
 .part{overflow:hidden}
 @media (max-width:420px){.lines{font-size:clamp(25px,7vw,34px)}.concl{font-size:clamp(24px,6.4vw,31px)}.scene h2{font-size:clamp(34px,9.4vw,48px)}}
+
+/* Mancha propria atras da imagem vazada: tinta organica na cor da cena,
+   com os mesmos quadrados da lousa, mesma tonalidade e proporcao 1 para 5.
+   Ela nasce atras da ponta e disfarca a franja do recorte sem virar caixa. */
+:root{--grid-cell:clamp(26px,8vw,32px);--grid-major:calc(var(--grid-cell)*5);
+  --grid:rgba(110,180,255,.19);--grid2:rgba(110,180,255,.29)}
+body{background-size:auto,var(--grid-major) var(--grid-major),var(--grid-major) var(--grid-major),var(--grid-cell) var(--grid-cell),var(--grid-cell) var(--grid-cell),auto}
+#drawer{background-size:var(--grid-cell) var(--grid-cell),var(--grid-cell) var(--grid-cell),auto}
+.mancha{--stain-q:1;--stain:#ffd84d;position:relative;isolation:isolate;display:grid;place-items:center;
+  width:min(340px,86vw);min-height:238px;margin:8px auto 2px;padding:10px 8px}
+.mancha::before,.mancha::after{content:"";position:absolute;pointer-events:none;
+  clip-path:ellipse(calc(var(--stain-q)*82%) calc(var(--stain-q)*82%) at 50% 50%);
+  opacity:var(--stain-q)}
+.mancha::before{inset:1% -3% 2% -2%;z-index:0;transform:rotate(-2deg);
+  border-radius:57% 43% 49% 51%/46% 59% 41% 54%;
+  background:
+    linear-gradient(rgba(110,180,255,.19) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(110,180,255,.19) 1px,transparent 1px),
+    radial-gradient(ellipse at 34% 28%,color-mix(in srgb,var(--stain) 38%,transparent),transparent 58%),
+    radial-gradient(ellipse at 72% 76%,color-mix(in srgb,var(--stain) 24%,transparent),transparent 62%),
+    linear-gradient(145deg,rgba(38,76,116,.88),rgba(18,43,72,.72));
+  background-size:var(--grid-cell) var(--grid-cell),var(--grid-cell) var(--grid-cell),auto,auto,auto;
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--stain) 34%,transparent),inset 0 -18px 34px rgba(0,0,0,.24),0 18px 34px rgba(0,0,0,.28)}
+.mancha::after{inset:8% 5% 7% 8%;z-index:0;transform:rotate(4deg);
+  border-radius:44% 56% 58% 42%/58% 42% 57% 43%;
+  background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--stain) 20%,transparent),transparent 68%);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--stain) 28%,transparent)}
+.mancha>img{position:relative;z-index:1}
+.imgfig{--stain-q:0;--stain:#ffd84d;isolation:isolate}
+.imgfig .glow{inset:2% -2% 12% -2%;z-index:0;border-radius:57% 43% 49% 51%/46% 59% 41% 54%;
+  transform:rotate(-2deg);filter:none;opacity:var(--stain-q);
+  clip-path:ellipse(calc(var(--stain-q)*82%) calc(var(--stain-q)*82%) at 50% 50%);
+  background:
+    linear-gradient(rgba(110,180,255,.19) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(110,180,255,.19) 1px,transparent 1px),
+    radial-gradient(ellipse at 34% 28%,color-mix(in srgb,var(--stain) 38%,transparent),transparent 58%),
+    radial-gradient(ellipse at 72% 76%,color-mix(in srgb,var(--stain) 24%,transparent),transparent 62%),
+    linear-gradient(145deg,rgba(38,76,116,.88),rgba(18,43,72,.72));
+  background-size:var(--grid-cell) var(--grid-cell),var(--grid-cell) var(--grid-cell),auto,auto,auto;
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--stain) 34%,transparent),inset 0 -18px 34px rgba(0,0,0,.24),0 18px 34px rgba(0,0,0,.28)}
+.imgfig .imgs,.imgfig .imgcap,.imgfig .imgbadge{position:relative;z-index:1}
+.imgfig img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.42))}
+/* Tipografia com respiro: Caveat nao corta O, E, acento, subida nem descida. */
+#cover h1,.scene h2,.lines,.concl,.imgcap,.chapter .ch-name{overflow:visible;padding:.10em .14em;margin-left:-.14em;margin-right:-.14em}
+#cover h1{line-height:1.08}.scene h2{line-height:1.14}.lines{line-height:1.34}
+.concl{line-height:1.24}.imgcap{line-height:1.22}.chapter .ch-name{line-height:1.12}
+.w{padding:.07em .11em;margin:-.07em -.11em;clip-path:inset(-48% 112% -48% -14%)}
+.scene{overflow-x:clip;overflow-y:visible}
+.tag{padding:7px 14px;line-height:1.25}
+/* Alinhamento sempre a esquerda, nunca a direita. */
+#cover,.scene,.scene.alt,.chapter,.chapter.alt,.concl,.imgcap,.lines,.scene h2{text-align:left}
+#cover{align-items:flex-start}
+.scene.alt{padding-left:8px;padding-right:38px}
+.scene.alt .tag{align-self:flex-start}
+.scene.alt .lines,.scene.alt h2{text-align:left}
+.chapter.alt .ch-inner{clip-path:inset(0 calc((1 - var(--cq))*100%) 0 0)}
+.chapter.alt .ch-line{transform-origin:left center}
+#cover.gone{display:none!important}
+
+/* Texto e elementos grandes e proporcionais para enxergar de longe:
+   sobe fonte, imagem, desenho, capa, capitulo e player na mesma escala,
+   sem cortar letra e sem empurrar texto para fora da lousa. */
+#cover .kicker{font-size:15px}
+#cover h1{font-size:clamp(56px,14vw,98px)}
+#cover .sub{font-size:clamp(34px,8.6vw,46px)}
+#btnStart{min-height:64px;font-size:23px;padding:16px 42px}
+.cover-meta{font-size:16px}
+.scene{padding-left:8px;padding-right:24px}
+.scene.alt{padding-left:8px;padding-right:24px}
+.tag{font-size:15px;padding:8px 16px}
+.scene h2{font-size:clamp(44px,11vw,62px);line-height:1.14}
+.lines{font-size:clamp(33px,8.4vw,44px);line-height:1.32}
+.concl{font-size:clamp(31px,7.8vw,40px);line-height:1.24;padding:14px 18px}
+.imgcap{font-size:clamp(31px,7.8vw,40px)}
+.imgbadge{font-size:18px;padding:8px 18px}
+.chapter .ch-area{font-size:15px}
+.chapter .ch-name{font-size:clamp(58px,14vw,84px)}
+.chapter .ch-tema{font-size:16px}
+.mancha{width:min(384px,92vw);min-height:272px}
+.vazada,.coverImg{width:min(344px,84vw);height:262px}
+#coverImg{width:min(444px,94vw)}
+.imgfig,.imgfig.pair{width:min(444px,100%)}
+.imgfig .imgs{max-height:42dvh}
+.draw{width:min(100%,560px)}
+.head-mid b{font-size:16px}.head-mid span{font-size:12px}
+#btnPartes{font-size:16px;min-height:48px}
+#btnPlay{font-size:18px;min-height:50px}
+#btnRestart{font-size:16px;min-height:50px}
+#timeLbl{font-size:14px}
+.part .tt b{font-size:17px}.part .tt span{font-size:14px}
+.drawer-head b{font-size:20px}
+@media (max-width:420px){
+  .scene h2{font-size:clamp(42px,11.4vw,54px)}
+  .lines{font-size:clamp(32px,8.6vw,40px)}
+  .concl,.imgcap{font-size:clamp(30px,8vw,37px)}
+  .mancha{min-height:252px}
+  .vazada,.coverImg{height:242px}
+}
+
+/* Fundo novo do capitulo: mancha grande na cor do titulo, com os
+   quadrados da lousa na mesma tonalidade e proporcao, titulo na cor
+   do capitulo sempre a esquerda e fundo nascendo na virada. */
+.chapter{--cq:0;--ch:#ffd84d;position:relative;isolation:isolate;
+  min-height:46dvh;display:flex;flex-direction:column;justify-content:center;
+  margin:30px -6px;padding:46px 24px 40px;text-align:left}
+.chapter::before,.chapter::after{content:"";position:absolute;pointer-events:none;
+  clip-path:ellipse(calc(var(--cq)*86%) calc(var(--cq)*86%) at 18% 50%);
+  opacity:var(--cq)}
+.chapter::before{inset:0;z-index:0;transform:rotate(-1.2deg);
+  border-radius:58% 42% 46% 54%/38% 56% 44% 62%;
+  background:
+    linear-gradient(rgba(110,180,255,.19) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(110,180,255,.19) 1px,transparent 1px),
+    radial-gradient(ellipse at 22% 24%,color-mix(in srgb,var(--ch) 46%,transparent),transparent 58%),
+    radial-gradient(ellipse at 82% 82%,color-mix(in srgb,var(--ch) 28%,transparent),transparent 62%),
+    linear-gradient(145deg,color-mix(in srgb,var(--ch) 30%,#10263f),rgba(8,22,39,.92));
+  background-size:var(--grid-cell) var(--grid-cell),var(--grid-cell) var(--grid-cell),auto,auto,auto;
+  box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--ch) 58%,transparent),inset 0 -22px 40px rgba(0,0,0,.30),0 22px 42px rgba(0,0,0,.32)}
+.chapter::after{inset:7% 4% 6% 7%;z-index:0;transform:rotate(2.4deg);
+  border-radius:44% 56% 58% 42%/58% 42% 57% 43%;
+  background:radial-gradient(ellipse at 34% 38%,color-mix(in srgb,var(--ch) 24%,transparent),transparent 68%);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ch) 36%,transparent)}
+.chapter .ch-line,.chapter .ch-inner{position:relative;z-index:1}
+.chapter .ch-line{height:5px;border-radius:99px;margin-bottom:22px;
+  background:linear-gradient(90deg,var(--ch),transparent 92%);opacity:.95;
+  transform:scaleX(var(--cq));transform-origin:left center}
+.chapter .ch-inner{clip-path:inset(0 calc((1 - var(--cq))*100%) 0 0)}
+.chapter .ch-area{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#dbe7f3}
+.chapter .ch-area b{color:var(--ch)}
+.chapter .ch-name{font-family:Caveat,cursive;font-weight:700;color:var(--ch);
+  text-shadow:0 3px 18px color-mix(in srgb,var(--ch) 42%,transparent)}
+.chapter .ch-tema{font-weight:900;color:#c7d5e4}
+.chapter .ch-tema b{color:#fff}
+
+/* PROPORCIONAL-20261223: escala fluida mobile, tablet e desktop.
+   Nada com largura fixa maior que a tela: conteudo, imagem, mancha,
+   card, tabela, capitulo, lapis, topo e player acompanham a largura. */
+:root{--ps:.74;--col:min(100%,620px);--pad:clamp(12px,4vw,24px)}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+main{width:var(--col);max-width:var(--col);margin-inline:auto;padding-inline:var(--pad)}
+.scene,.chapter,#cover{width:100%;max-width:100%;min-width:0}
+.scene{padding-inline:clamp(2px,1.5vw,10px)}
+.scene h2{font-size:clamp(32px,9vw,46px);overflow-wrap:break-word}
+.lines{font-size:clamp(24px,6.8vw,34px);overflow-wrap:break-word}
+.concl,.imgcap{font-size:clamp(23px,6.4vw,32px);max-width:100%;overflow-wrap:break-word}
+.tag{max-width:100%;white-space:normal;overflow-wrap:break-word}
+.drawwrap,.imgfig{width:100%;max-width:100%;min-width:0}
+.mancha{width:min(100%,430px)!important;max-width:100%;min-height:0!important;aspect-ratio:1.45;margin-inline:auto}
+.vazada,.coverImg{width:min(82%,350px)!important;height:auto!important;aspect-ratio:1.3;max-width:100%;object-fit:contain}
+.draw,#coverSvg{width:min(100%,520px)!important;max-width:100%;height:auto}
+.chapter .ch-name{font-size:clamp(40px,11vw,76px);overflow-wrap:break-word}
+.chapter .ch-tema,.chapter .ch-area{max-width:100%;overflow-wrap:break-word}
+table,#ficha{width:100%;max-width:100%;table-layout:fixed}
+td,th{overflow-wrap:break-word}
+header{width:100%;max-width:100vw}
+#player{width:100%;max-width:100vw}
+.prow,#track{width:100%;max-width:620px}
+#drawer{width:min(340px,92vw)}
+#pencil{width:calc(148px*var(--ps));height:calc(191px*var(--ps));left:calc(-74px*var(--ps));top:calc(-183px*var(--ps));transform-origin:calc(74px*var(--ps)) calc(183px*var(--ps))}
+@media (min-width:600px){
+ :root{--ps:.9;--col:min(100%,700px)}
+ .scene h2{font-size:clamp(42px,7vw,54px)}
+ .lines{font-size:clamp(31px,5.2vw,40px)}
+ .concl,.imgcap{font-size:clamp(29px,4.8vw,37px)}
+ .mancha{width:min(100%,520px)!important}
+ .vazada,.coverImg{width:min(78%,430px)!important}
+}
+@media (min-width:1024px){
+ :root{--ps:1;--col:min(100%,780px)}
+ .scene h2{font-size:54px}.lines{font-size:40px}.concl,.imgcap{font-size:37px}
+ .mancha{width:min(100%,560px)!important}
+ .vazada,.coverImg{width:min(72%,460px)!important}
+ .prow,#track{max-width:700px}
+}
+@media (max-width:380px){
+ :root{--ps:.66}
+ .scene h2{font-size:clamp(29px,8.8vw,34px)}
+ .lines{font-size:clamp(22px,6.6vw,26px)}
+ .concl,.imgcap{font-size:clamp(21px,6.2vw,25px)}
+ #btnPartes{padding-inline:11px}
+}
 </style>
 </head>
 <body>
@@ -230,7 +411,7 @@ main{max-width:620px;margin:0 auto;padding:56px 16px calc(30px + 45dvh)}
     <div class="kicker">Direito Desenhado · Aula 1</div>
     <h1><span class="hl">Direito Penal</span></h1>
     <p class="sub">Noções Gerais de Direito Penal</p>
-    <img class="coverImg" src="assets/abertura.png" alt="Balança, leis e escudo protegendo um coração">
+    <span class="mancha" style="--stain-q:1"><img class="coverImg" src="https://pub-2253df1d9e164219b3c862e4877c6f3f.r2.dev/direito-desenhado/penal-nocoes-gerais/aula-1/abertura.png" alt="Balança, leis e escudo protegendo um coração"></span>
     <button id="btnStart">▶ Iniciar aula</button>
     <p class="cover-meta"><b>7min58</b> · 8 capítulos · o lápis desenha tudo na sua frente</p>
   </section>
@@ -287,7 +468,7 @@ main{max-width:620px;margin:0 auto;padding:56px 16px calc(30px + 45dvh)}
   <div id="tipDot"></div>
 </div>
 
-<button id="btnBack">↓ Voltar para a aula</button>
+<button id="btnBack">↓ Retomar a aula</button>
 
 <div id="player">
   <div id="track" role="slider" aria-label="Progresso da aula"><div id="trackBar"><div id="trackFill"></div></div></div>
@@ -305,7 +486,7 @@ main{max-width:620px;margin:0 auto;padding:56px 16px calc(30px + 45dvh)}
   <div id="partsList"></div>
 </aside>
 
-<audio id="audio" preload="metadata" src="assets/audio.mp3"></audio>
+<audio id="audio" preload="metadata" src="https://pub-2253df1d9e164219b3c862e4877c6f3f.r2.dev/direito-desenhado/penal-nocoes-gerais/aula-1/audio.mp3"></audio>
 
 <script>
 "use strict";
@@ -654,7 +835,7 @@ SCENES.forEach(function(sc,i){
   if(newChapter&&chapterIdx>0){
     chapterEl=document.createElement("div");
     chapterEl.className="chapter"+(chapterIdx%2?" alt":"");
-    chapterEl.style.color=color;
+    chapterEl.style.color=color;chapterEl.style.setProperty("--ch",color);
     chapterEl.innerHTML='<div class="ch-line"></div><div class="ch-inner">'+
       '<div class="ch-area">Área · <b>Direito Penal</b> · Aula 1</div>'+
       '<div class="ch-name">'+esc(tag)+"</div>"+
@@ -672,7 +853,7 @@ SCENES.forEach(function(sc,i){
     "<h2>"+wordsHTML(title)+"</h2>"+
     '<div class="lines">'+linesHTML+"</div>"+
     '<div class="drawwrap">'+
-    (isImg?'<img class="vazada" alt="" src="assets/'+draw.slice(4)+'.png">':"")+
+    (isImg?'<span class="mancha" style="--stain-q:0;--stain:'+color+'"><img class="vazada" alt="" src="https://pub-2253df1d9e164219b3c862e4877c6f3f.r2.dev/direito-desenhado/penal-nocoes-gerais/aula-1/'+draw.slice(4)+'.png"></span>':"")+
     '<svg class="draw" viewBox="0 0 400 '+(isImg?44:300)+'" aria-hidden="true"></svg></div>'+
     '<div class="concl" style="--lc:'+C.yellow+'">'+wordsHTML(concl)+"</div>";
   scenesEl.appendChild(sec);
@@ -721,7 +902,7 @@ SCENES.forEach(function(sc,i){
         segments.push({el:seg,s0:s0,s1:s1,segLen:segLen,pressure:pressure});
       }
     }else{
-      node.style.clipPath="inset(-30% 103% -30% -3%)";
+      node.style.clipPath="inset(-48% 112% -48% -14%)";
       node.style.opacity=0;
     }
     return {it:it,node:node,len:len,segments:segments,f0:0,f1:0};
@@ -870,9 +1051,11 @@ function applyScene(s,p){
     var qe=easeWrite(clamp01((p-a.f0)/(a.f1-a.f0)));
     if(a.k==="word"){
       a.el.style.opacity=qe<=0?0:1;
-      a.el.style.clipPath="inset(-25% "+(103-103*qe).toFixed(2)+"% -30% -3%)";
+      a.el.style.clipPath="inset(-48% "+(112-112*qe).toFixed(2)+"% -48% -14%)";
     }else if(a.k==="img"){
-      a.el.style.clipPath="inset(0 "+(100-100*qe).toFixed(2)+"% 0 0)";
+      if(a.el.parentElement)a.el.parentElement.style.setProperty("--stain-q",Math.min(1,qe*1.28).toFixed(3));
+      var iq=clamp01((qe-0.08)/0.92);
+      a.el.style.clipPath="inset(0 "+(100-100*iq).toFixed(2)+"% 0 0)";
     }else if(a.d.it.k==="p"){
       var drawn=a.d.len*qe;
       a.d.segments.forEach(function(seg){
@@ -884,7 +1067,7 @@ function applyScene(s,p){
         a.d.node.style.fillOpacity=qe<0.55?0:(qe-0.55)/0.45;
     }else{
       a.d.node.style.opacity=qe<=0?0:1;
-      a.d.node.style.clipPath="inset(-30% "+(103-103*qe).toFixed(2)+"% -30% -3%)";
+      a.d.node.style.clipPath="inset(-48% "+(112-112*qe).toFixed(2)+"% -48% -14%)";
     }
   });
 }
@@ -1011,7 +1194,7 @@ function updatePencil(idx,t,dt){
 function camRefY(){return 60+(window.innerHeight-60-76)/2;}
 function showBackBtn(){
   var below=lastPtDocY==null||lastPtDocY>window.scrollY+camRefY();
-  btnBack.textContent=(below?"↓":"↑")+" Voltar para a aula";
+  btnBack.textContent=(below?"↓":"↑")+" Retomar a aula";
   btnBack.classList.add("show");
 }
 /* Camera que acompanha o desenho sem pular de cena em cena:
@@ -1092,7 +1275,7 @@ requestAnimationFrame(tick);
 
 /* ===== controles ===== */
 function seekTo(t,play,glide){
-  started=true;following=true;btnBack.classList.remove("show");
+  started=true;following=true;btnBack.classList.remove("show");var coverEl=document.getElementById("cover");if(coverEl&&!coverEl.classList.contains("gone")){coverEl.classList.add("gone");void document.body.offsetHeight;}
   clearDust();lastTip=null;
   /* salto de tempo corta direto para a ponta no meio; saindo da capa,
      desliza da posicao atual ate ela, no mesmo movimento da camera */
@@ -1108,10 +1291,10 @@ function seekTo(t,play,glide){
 function syncPlayBtn(){
   btnPlay.textContent=audio.paused?"▶ Continuar":"⏸ Pausar";
 }
-document.getElementById("btnStart").addEventListener("click",function(){seekTo(0,true,true);});
+document.getElementById("btnStart").addEventListener("click",function(){seekTo(0,true,false);});
 btnPlay.addEventListener("click",function(){
   if(audio.ended){seekTo(0,true);return;}
-  if(!started){seekTo(0,true,true);return;}
+  if(!started){seekTo(0,true,false);return;}
   if(audio.paused)audio.play();else audio.pause();
   syncPlayBtn();
 });
