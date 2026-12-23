@@ -1718,6 +1718,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
 async
+cli_util
 collection
 mime
 stream_channel
@@ -2227,6 +2228,7 @@ path_provider_android
 path_provider_foundation
 path_provider_linux
 path_provider_platform_interface
+path_provider_windows
 shared_preferences
 shared_preferences_android
 shared_preferences_foundation
@@ -6944,7 +6946,6 @@ flutter_lints
 google_identity_services_web
 google_sign_in
 google_sign_in_platform_interface
-path_provider_windows
 plugin_platform_interface
 shared_preferences_linux
 shared_preferences_web
@@ -7102,7 +7103,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 --------------------------------------------------------------------------------
-flutter_tts
+flutter_tts_heyteacher
 
 MIT License
 
@@ -23367,8 +23368,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 --------------------------------------------------------------------------------
-in_app_review
-in_app_review_platform_interface
+in_app_review_pro
 
 MIT License
 
@@ -35703,10 +35703,13 @@ yapf_diff
 
     
 --------------------------------------------------------------------------------
-youtube_player_flutter
-youtube_player_iframe
+youtube_player
+youtube_player_android
+youtube_player_darwin
+youtube_player_html
+youtube_player_platform_interface
 
-Copyright 2021 Sarbagya Dhaubanjar. All rights reserved.
+Copyright 2026 Sarbagya Dhaubanjar. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -35733,9 +35736,9 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
-youtube_player_iframe_web
+youtube_player_flutter
 
-Copyright 2022 Sarbagya Dhaubanjar. All rights reserved.
+Copyright 2021 Sarbagya Dhaubanjar. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:

@@ -9,7 +9,7 @@
   <meta name="description" content="Estudos Jurídicos: leis, Vade Mecum, questões, flashcards, biblioteca, audioaulas e mapas mentais para estudar Direito no computador e no celular.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#181819">
+  <meta name="theme-color" content="#07090D">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Estudos Jurídicos">
@@ -29,38 +29,47 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" href="splash-bg.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="splash-logo.webp" fetchpriority="high">
   <link rel="preconnect" href="https://api-estudos.direitoprime.com.br" crossorigin>
   <link rel="preconnect" href="https://pub-2253df1d9e164219b3c862e4877c6f3f.r2.dev" crossorigin>
   <link rel="preconnect" href="https://accounts.google.com" crossorigin>
   <link rel="dns-prefetch" href="https://accounts.google.com">
   <title>Estudos Jurídicos</title>
   <style>
-    html,body{margin:0;height:100%;background:#181819;color:#F5F5F7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-    #carregando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;box-sizing:border-box;background:#181819 url('splash-bg.webp') center/cover no-repeat;z-index:10;transition:opacity .25s ease;pointer-events:none}
-    #carregando::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(24,24,25,.52) 0%,rgba(12,12,14,.84) 100%);pointer-events:none}
-    #carregando>*{position:relative;z-index:1}
-    #carregando .logo-splash{width:clamp(84px,18vw,124px);height:auto;border-radius:22px;filter:drop-shadow(0 12px 28px rgba(0,0,0,.55))}
-    #carregando h1{margin:0;font-size:clamp(34px,8vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-shadow:0 4px 18px rgba(0,0,0,.6)}
-    #carregando p{margin:0;color:#C9CCD4;font-size:clamp(15px,3.5vw,18px);max-width:520px;line-height:1.45}
-    #carregando .anel{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#E61942;animation:girar .8s linear infinite}
-    @keyframes girar{to{transform:rotate(360deg)}}
-    @media (prefers-reduced-motion:reduce){#carregando .anel{animation:none}#carregando{transition:none}}
-    /* Splash restaurada em toda largura, ordem de Mason em
-       2026-12-21 depois do preview cinza: desktop e celular
-       mostram titulo, texto e anel ate o primeiro quadro do
-       Flutter, que ja nasce com a splash aprovada. Nada de
-       casca muda so com fundo #181819 em nenhuma largura. */
+    html,body{margin:0;height:100%;background:#07090D;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    /* Casca web igual a forma final da splash aprovada em
+       lib/splash.dart, ordem de Mason em 2026-12-23: nada de
+       titulo grande, subtitulo, anel ou texto de carregando
+       antes do primeiro quadro. O navegador pinta a splash na
+       hora, o Flutter assume no flutter-first-frame e a casca
+       some sem fade, sem segunda tela no meio. */
+    #carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 20px;box-sizing:border-box;background:radial-gradient(circle at 50% 41%,transparent 28%,rgba(0,0,0,.8) 92%),linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35) 48%,rgba(7,9,13,.95)),linear-gradient(rgba(7,9,13,.2),rgba(7,9,13,.2)),#07090D url('splash-bg.webp') top center/cover no-repeat;z-index:10;pointer-events:none}
+    #carregando .coluna{display:flex;flex-direction:column;align-items:center;width:min(540px,calc(100vw - 40px))}
+    #carregando .logo-splash{width:148px;height:148px;object-fit:contain;margin:25px 0}
+    #carregando h1{margin:22px 0 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:31px;line-height:1.08;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.95);white-space:nowrap}
+    #carregando .uso{margin-top:7px;font-size:11px;font-weight:700;letter-spacing:3.1px;text-shadow:0 2px 6px rgba(0,0,0,.95);white-space:nowrap}
+    #carregando .fio{margin-top:13px;width:84px;height:1.4px;background:linear-gradient(90deg,transparent,#FBBF24,transparent)}
+    #carregando .citacao{margin-top:17px;border-left:2px solid rgba(251,191,36,.75);padding-left:10px;text-align:left;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;line-height:1.25;color:rgba(255,255,255,.92);text-shadow:0 2px 5px rgba(0,0,0,.95)}
+    #carregando .barra{margin-top:30px;width:152px;height:2.4px;border-radius:999px;background:linear-gradient(90deg,#D97706,#FBBF24,#FDE68A);box-shadow:0 0 8px rgba(245,158,11,.4)}
+    #carregando #falha{display:none;margin:18px 0 0;color:#fff;font-size:14px;line-height:1.45;max-width:420px}
+    @media (min-width:640px){#carregando .logo-splash{width:176px;height:176px;margin:30px 0}#carregando h1{font-size:38px}#carregando .uso{font-size:12px;letter-spacing:3.5px}#carregando .fio{width:104px}#carregando .citacao{font-size:14px}#carregando .barra{width:188px}}
+    @media (max-height:559px),(max-width:359px){#carregando .logo-splash{width:118px;height:118px;margin:20px 0}#carregando h1{margin-top:14px}#carregando .citacao{margin-top:12px}#carregando .barra{margin-top:20px}}
     #nova-versao{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:12px;background:#17181C;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 12px 10px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:14px;max-width:calc(100vw - 32px);box-sizing:border-box}
     #nova-versao button{border:0;border-radius:999px;background:#E61942;color:#fff;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
   </style>
 </head>
 <body>
-  <main id="carregando" aria-label="Carregando Estudos Jurídicos">
-    <img class="logo-splash" src="splash-logo.webp" alt="Estudos Jurídicos">
-    <h1>Estudos Jurídicos</h1>
-    <p>Leis, questões, flashcards, biblioteca e mapas mentais para estudar Direito.</p>
-    <div class="anel" aria-hidden="true"></div>
-    <p>Carregando o aplicativo...</p>
+  <main id="carregando" aria-label="Estudos Jurídicos, uso profissional">
+    <div class="coluna">
+      <img class="logo-splash" src="splash-logo.webp" alt="" fetchpriority="high">
+      <h1>Estudos Jurídicos</h1>
+      <div class="uso">USO PROFISSIONAL</div>
+      <div class="fio" aria-hidden="true"></div>
+      <div class="citacao">Domine as leis,<br>imponha respeito.</div>
+      <div class="barra" aria-hidden="true"></div>
+      <p id="falha" role="alert"></p>
+    </div>
   </main>
   <div id="nova-versao" role="status">
     <span>Nova versão disponível.</span>
@@ -74,21 +83,21 @@
         if (!casca) return;
         var elemento = casca;
         casca = null;
-        elemento.style.opacity = '0';
-        setTimeout(function () {
-          // Nao remove do DOM: titulo removido antes do fim da
-          // medicao deixa de contar como LCP e o PageSpeed volta
-          // NO_LCP mesmo com a casca pintada na hora.
-          elemento.style.visibility = 'hidden';
-          elemento.setAttribute('aria-hidden', 'true');
-        }, 260);
+        // Some no mesmo quadro em que a splash do Flutter
+        // pinta, sem fade: fade mostraria as duas splash
+        // sobrepostas. Nao remove do DOM: titulo removido
+        // antes do fim da medicao deixa de contar como LCP.
+        elemento.style.visibility = 'hidden';
+        elemento.setAttribute('aria-hidden', 'true');
       }
       window.addEventListener('flutter-first-frame', esconder, { once: true });
       function avisarFalha(texto) {
         if (!casca) return;
-        var p = casca.querySelectorAll('p');
-        var ultimo = p[p.length - 1];
-        if (ultimo) ultimo.textContent = texto;
+        var falha = document.getElementById('falha');
+        if (falha) {
+          falha.textContent = texto;
+          falha.style.display = 'block';
+        }
         casca.style.pointerEvents = 'auto';
         casca.style.cursor = 'pointer';
         casca.onclick = function () {
@@ -105,8 +114,8 @@
         avisarFalha('Erro ao iniciar o aplicativo. Toque para limpar o cache e tentar de novo.');
       }, { once: true });
       setTimeout(function () {
-        avisarFalha('Demorou para abrir. Toque para limpar o cache e tentar de novo.');
-      }, 20000);
+        avisarFalha('Demorou para abrir. Aguarde mais um pouco ou reinicie o preview pelo bat.');
+      }, 90000);
     })();
   </script>
   <script>
@@ -150,7 +159,7 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","main.dart_module4.wasm":"71c80c1f03512cf5e6c3f5c56a4a5fdc18a70a0f959b77012f93830088b043b9","main.dart_module10.wasm":"4f8a1a52bfcebe8792215db3133c8a9279856a7efd64d5c1bc35b6586e81791c","main.dart_module7.wasm":"60ee8395a40c3b243fc48f01d5ab29711d1f79076b24d212bb8a8a21b9dcad7e","main.dart_module25.wasm":"fbe3a1ba1ffc75bedb9b9c5a7565f26156f2c689b7c28c9e088776f22739a104","main.dart_module14.wasm":"3357e1cbdec1d771fc7fee546c5d261e6b9829587b35157bd3d2d383f8bb3890","main.dart_module27.wasm":"36329a06432e7bf51856320be014afa113e09a7df93f2396bce4d1566c5645ea","main.dart_module28.wasm":"6fad7439e7708d76451db447c78fe09016bd4bf0b5ca55f393f4118f25406e8b","main.dart_module11.wasm":"cc149e1a9ebc1b9a8b063d518b1a943443b5a788d6e355e8cfcbe0a7e95e5216","main.dart_module2.wasm":"688bd53fd4ca70c1e9db813cb0de0fa8ae2fb331f917fb0048ee782f29b53ef7","main.dart_module8.wasm":"5a2604d3280b1551c296b1fe1a79dc8d2326e2fa2c826bfd2b60ab679b4bffd8","main.dart_module12.wasm":"140965c99b90580dd49995792fed0b4330209ab5fbb82213f2d915675c955025","main.dart_module23.wasm":"9f56e68de6f25a8e74cac6d3fb0fb808f30ea52db637c643c94937b696aad722","main.dart_module19.wasm":"f9a0fef7cc806bdba6de10c9fea3d2b4703fc17e540148628f87218f72885352","main.dart_module9.wasm":"9ae801a2b31fb5f5bcbf2b2a62d36e15e2092a2c9e0f1b249e3d19d09a1964bf","main.dart_module13.wasm":"122297568e14b5208068afbdfb1083f0f2a5ca8135b0a54f2675ec482f13fa5f","main.dart_module3.wasm":"b3ff16265aa6275c7e892739b5fe19095f067bd6f093d67125af3cad6e6638e6","main.dart_module17.wasm":"cbff08f9206939802871bf8fcc59c9f59a8c02cfdbd503c7ce1e9fc2fb8730e9","main.dart_module29.wasm":"baa54a8189737c0ddd81287a579a4140e09af2871b3834ede980126422c968a5","main.dart.wasm":"d0d890b7e21611bed406425743ce0b6ad2fce10dcc9da4a2cdd23621fa64d213","main.dart_module26.wasm":"639bfc45e4ea236e38942f4df8fdafaf715998a5ef95687f0307b3a638affd50","main.dart_module20.wasm":"8db5d0fd4a83c8730c0b3f0771f53ee8ebab135c4901a32e4dcb6745fddb2ed4","main.dart_module1.wasm":"fdb69cf38eef500078b7179cae1d4e6a63cddbdd4335a8e8e9bd8064d69e3b2e","main.dart_module16.wasm":"ddbc3882894364cb470f27d3b84c0dfe761f49ba91563fd0500b3ac87067553e","main.dart_module24.wasm":"a0a514487df1511376f42e80682f8a3e84d33c87e46fc56b5b0193ea89d3f111","main.dart_module22.wasm":"68e21403877f7e01b3ab322f8532ae90f69dab97c55ebb97d006a434e265cc90","main.dart_module18.wasm":"ed94756066c4e1584617ebe22043f32c7aabb0900ee8abefc4458452950edbf1","main.dart_module6.wasm":"fb2fcdddd4f91eab2eb0291b88eda819d49288f611018fa3a7dae2d98e69830f","main.dart_module5.wasm":"c9f504582e9da6030ee2803a7cf64d0618be75ca4df23c8a8caa1a7c1a627e21","main.dart_module21.wasm":"546829f209f914a4aa54a5e5353300a73393dc9007d4156abf39593630e22b51","main.dart_module15.wasm":"b64629338956448a2c698ba8b33187c74f7b56911d2286313653a9e1699ddc20","main.dart_module30.wasm":"97ace5d16f5c006d62a8e3731af7bbba88c2e4741650abdf0a8e7da945bf4c25"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"useLocalCanvasKit":true};
+_flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","main.dart_module4.wasm":"ffdf48796f92ab2c7d83db13da77c267da047ae3b13c232520665921c257608d","main.dart_module10.wasm":"8692f35e58cd124592576ce2505396802b9054f52eb3b8c391f59d5c903df771","main.dart_module42.wasm":"277bab789814ee34061917f7251c42024b13ee2144787f34c29a5f8825355583","main.dart_module7.wasm":"573cf53fe40c6afa118f08db5f80bba61905e23ac7725a4fccaab319b8597f4e","main.dart_module25.wasm":"e1f3d783c03334f468ea58f640a1078b49adce7394363260a7f3786132849cd7","main.dart_module47.wasm":"777464d0eb14c38059d4b4ece1c3f5b8ab2e2aacca4e3c5ef5878e65800397b5","main.dart_module46.wasm":"9a973a6a088e2d1ad743d5b6fedec8813d0311083a16fce1d6745f9bc22b7df2","main.dart_module33.wasm":"cc0f24c958828dce54192eff90205584700d093131fb9aa036e3a6d14af50136","main.dart_module32.wasm":"145b9944a8c632d2dd85fce95d0e86f4058b786398c3830752c59cf541a71a51","main.dart_module14.wasm":"8b01c9b651d8d48cea9d8099e65be54cb0e1f35d5117de37df0be585487ad36d","main.dart_module27.wasm":"50e106322db91e9d7cb15be1c80a1bef483ffb203eb009605b6830e4717d1655","main.dart_module41.wasm":"b7eb1f83f6e1d5a1587c650c316258ad894779ae6cee16bbe0c4f90df07ffdc5","main.dart_module28.wasm":"523c82527132cf4cd3cd8da2baaca03426787658c649d370a2c6bdddb0327af7","main.dart_module11.wasm":"4748a9db8f876eb71ed32b2ffe7245575a33b202298e49f2422edbcd5a2128fc","main.dart_module2.wasm":"20a3a2d7ef20e098ea81e326ba777bf028cbe0db067f408a33a463c3b08eac0b","main.dart_module8.wasm":"5a44e323c9ae0389c0962c6344acda41deb330f7df455c49290d48da0b0b0caf","main.dart_module12.wasm":"e3a69c7be05d87d1fe66953fce8a77a3201fa9861a134ea5072868d7787e56e7","main.dart_module23.wasm":"9da9b7f5dfe3c92e1835a95e3945bbef5c994da73c7b275a0466762ad9674de6","main.dart_module19.wasm":"a1d6ae902b950850d655a9700c6c56b50dd59b14c87ff8d4708492d2ee0b17bc","main.dart_module9.wasm":"5618074e111a9f96280e2fd4ef03cb7b9977dc8f3f0351c97c360997e419b1b1","main.dart_module13.wasm":"9a9ba65827e19937527d2a61e0b16ca30af1a47d1b70aca60bb82f651f48ee1a","main.dart_module3.wasm":"993914f5f74b3878fd5bb1c7ba2af7b8b59176532db7a6906786e1bb34b5dde5","main.dart_module36.wasm":"ff20b60c55608b5a488bdf448db563bf9e2fb5d98b2e801795a372ad71c6ac79","main.dart_module17.wasm":"c98198aaa0eaec42d719c738f975e6177719157eaa65e28cd428463ea6f086f1","main.dart_module29.wasm":"420f92c086e67842bc35d43cad31d4ddc076c4168bce4da57b422eee2607ca5a","main.dart.wasm":"0ce552ade40cfdd3490e73bf4ca441e7bb940e69a8562ee57269e42bbfcc42d5","main.dart_module48.wasm":"984e77a20be65a6f4d5632ff57e9e48d5b828e375776bf504ff27479c9ae83bb","main.dart_module40.wasm":"896908ed9b3b5eeb860ec31ef4512fd2a3e5d776e7a31e6ea9143251c11e2aea","main.dart_module26.wasm":"13b2d4d24814f2b77e54a72474f021a182fdc73372063ef92b092ff41c280944","main.dart_module20.wasm":"8ad57ecdbfe4aa9e62949c6c782f6be9a8be33c40ae414b4c8fe7ad78ee1c7f7","main.dart_module1.wasm":"2145d8cda6c241ae1666dd8433190264d5440892ff388d0779b2476f1bc394ff","main.dart_module43.wasm":"670ddde3eb3d0b24f48b09a55ec6260f42ac1b3fad3a8f80861ff3e677eed452","main.dart_module35.wasm":"302a85b0b0324de378954512e06c9b400f8ff0d9640edcc266b7709a87cc458b","main.dart_module16.wasm":"41a888c981bc5803cad192d14915496beb0cf3683cfbe3ee846f0e497aca7816","main.dart_module24.wasm":"81d998e867d81d0ea5764575464cba37c25c2e97e620cf87e813a124d7dfefb5","main.dart_module22.wasm":"f7ac9fcfffbb72cdd212fd0ea8336f919a41fb5549d265bdcc4cdc76d7c27f52","main.dart_module31.wasm":"d51df933eb7166ac88f121d6aedcf862d9cbab2219201b851bc082594ae382b2","main.dart_module38.wasm":"775fc5fda6c8f1fee5d2e14592636f816d395fbfe9877c4ecd1993b824adf91f","main.dart_module18.wasm":"b3f77545e2524070916e36bde26cb95b1a2912291dd5e022a80904a2b203fafa","main.dart_module6.wasm":"769ecd57d35fde4624be5c7885199a7c74de0a6b13a35444f2f8fa565a667759","main.dart_module39.wasm":"82077ccd3cff9736cdd58ea84a713a6c06c452f75c6c5578ef5b5dad019c2e22","main.dart_module5.wasm":"6290f097cae5f98b1abb57cf87c198230034f2207a139c1242122ec94338732c","main.dart_module44.wasm":"e058623126c92249da9b0951c125141da172885463a7513ab0be7a23d63eea50","main.dart_module45.wasm":"8fba9481236424a6e51a464df774463fb4411062bde00e5c359c85bbffe3ccd5","main.dart_module21.wasm":"ca5537a190878bbafcebf2a2255e64c83c8c513fc7152bcbc141a8f524d2c0a3","main.dart_module15.wasm":"b157e84257ccc6b679ca2f5f391e44343987c8a5d41962e34a3a05be112edd51","main.dart_module34.wasm":"d19a68ac9bd57821b560796da2a290d0b560cf39804b74b9cab1a4d06b9bbc5e","main.dart_module30.wasm":"71e346cef91d5e160e3e1a5ced6471a7efbdc4638cc05f62dc7034fbaaa54f11"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"useLocalCanvasKit":true};
 _flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{"builtins":["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11])));
 
 
