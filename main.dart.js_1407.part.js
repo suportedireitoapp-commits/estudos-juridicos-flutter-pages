@@ -1,28 +1,46 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,C,B={
-eg6(){return new B.IP(null)},
-IP:function IP(d){this.a=d},
-aRi:function aRi(){this.c=this.a=null},
-cMQ:function cMQ(d){this.a=d}},E,F,D,G
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B={a5Z:function a5Z(d,e,f){this.e=d
+this.c=e
+this.a=f},afH:function afH(d,e,f,g){var _=this
+_.X=d
+_.P$=e
+_.dy=f
+_.b=_.fy=null
+_.c=0
+_.y=_.d=null
+_.z=!0
+_.Q=null
+_.as=!1
+_.at=null
+_.ay=$
+_.ch=g
+_.CW=!1
+_.cx=$
+_.cy=!0
+_.db=!1
+_.dx=$}}
 A=c[0]
-C=c[2]
-B=a.updateHolder(c[16],B)
-E=c[593]
-F=c[117]
-D=c[591]
-G=c[313]
-B.IP.prototype={
-M(){return new B.aRi()}}
-B.aRi.prototype={
-A(d){var x=null,w=y.a
-return A.bP(x,D.Ko,A.w(A.a([A.cj(!1,new A.ac(x,52,A.K(A.a([A.aW(x,D.IX,x,x,G.im,x,E.f1Z,new B.cMQ(d),x,x,x,"Voltar",x),D.T3],w),C.j,x,C.d,C.e,0,x,x),x),C.W,!0),A.Z(F.dGa("assets/direito-desenhado/artigo-5-cp/index.html"),1)],w),C.j,x,C.d,C.e,0,C.i),x,x,x)}}
-var z=a.updateTypes([])
-B.cMQ.prototype={
-$0(){return A.ai(this.a,!1).e1()},
-$S:0};(function inheritance(){var x=a.inherit
-x(B.IP,A.X)
-x(B.aRi,A.a6)
-x(B.cMQ,A.cg)})()
-A.bH(b.typeUniverse,JSON.parse('{"IP":{"X":[],"m":[]},"aRi":{"a6":["IP"]}}'))
-var y={a:A.H("r<m>")};(function constants(){E.f1Z=new A.F("voltar-direito-desenhado-artigo-5",A.H("F<c>"))})()};
-(a=>{a["W+luj61TDOUcFZGeOiG5xvVeHT4="]=a.current})($__dart_deferred_initializers__);
+B=a.updateHolder(c[118],B)
+B.a5Z.prototype={
+bl(d){var x=new B.afH(this.e,null,new A.cL(),A.bJ())
+x.bj()
+x.sc0(null)
+return x},
+bB(d,e){var x
+y.c.a(e)
+x=this.e
+if(!x.u(0,e.X)){e.X=x
+e.bq()}}}
+B.afH.prototype={
+gmu(){return this.P$!=null},
+aK(d,e){var x=this.X,w=A.lF.prototype.gik.call(this),v=this.ch,u=y.f.a(v.a)
+if(u==null)u=new A.a5Y(A.H(y.e,y.k),A.bJ())
+if(!x.u(0,u.k3)){u.k3=x
+u.j8()}d.oB(u,w,e)
+v.sbw(0,u)}}
+var z=a.updateTypes([]);(function inheritance(){var x=a.inherit
+x(B.a5Z,A.cP)
+x(B.afH,A.wo)})()
+A.bE(b.typeUniverse,JSON.parse('{"a5Z":{"cP":[],"bX":[],"m":[]},"afH":{"av":[],"cQ":["av"],"aw":[],"c4":[]}}'))
+var y={c:A.J("afH"),e:A.J("p"),f:A.J("a5Y?"),k:A.J("~()")}};
+(a=>{a["xo30tVU5UDfGw4b0X3t7Er38TXw="]=a.current})($__dart_deferred_initializers__);

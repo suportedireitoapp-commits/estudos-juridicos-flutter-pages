@@ -6,7 +6,7 @@
 //
 // Como nao prende versao velha sem hash de conteudo (deferred
 // wasm e incompativel com hash no Flutter 3.50): a build carimba
-// 173-8534bf6 com numero da build e commit. Deploy novo =
+// 175-954ebfa com numero da build e commit. Deploy novo =
 // service worker novo, que ativa na hora (skipWaiting), apaga os
 // caches da versao anterior e a pagina recarrega uma vez. Dentro
 // de uma versao, codigo e imutavel de verdade, entao main,
@@ -14,7 +14,7 @@
 // Navegacao continua rede primeiro. API, login e metodo diferente
 // de GET nunca entram em cache. Midia nunca entra: audio e video
 // ficam no cache HTTP e no R2, fora da cota do service worker.
-const VERSAO = 'estudos-v4-173-8534bf6';
+const VERSAO = 'estudos-v4-175-954ebfa';
 const CACHE_CODIGO = VERSAO + '-codigo';
 const CACHE_ESTATICO = VERSAO + '-estatico';
 const CACHES_ATUAIS = [CACHE_CODIGO, CACHE_ESTATICO];
@@ -25,7 +25,6 @@ const TETO_CODIGO_BYTES = 16 * 1024 * 1024;
 const TETO_CACHE_BYTES = 2 * 1024 * 1024;
 const TETO_ITENS_ESTATICO = 300;
 const CASCA = [
-  './',
   './index.html',
   './manifest.json',
   './robots.txt',

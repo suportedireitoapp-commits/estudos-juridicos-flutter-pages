@@ -1,7 +1,21 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var B,A,C
-B=c[0]
-A=c[2]
-C=c[258]
-var z=a.updateTypes([]);(function constants(){C.S0=new B.o(!0,A.a7,null,null,null,null,14,A.aI,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["ueYkmaCYS8JpEnTfiXhaqSN4Yw8="]=a.current})($__dart_deferred_initializers__);
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,C={
+Mr(d,e,f){var x=0,w=A.l(y.f),v,u,t,s,r
+var $async$Mr=A.h(function(g,h){if(g===1)return A.i(h,w)
+for(;;)switch(x){case 0:r=B.aYi()
+if(r==null)u=null
+else{r=r.gaN().e.a
+u=r==null?null:r.r}if(u==null||e.length===0){x=1
+break}r=f?"favorito_ligar":"favorito_desligar"
+t=u.a
+s=y.g
+x=3
+return A.b(B.dTb(A.a5(["acao",r,"tabela","feature_usage","user_id",t,"dedupe","favorito:"+d+":"+e,"dados",A.a5(["user_id",t,"feature_key","favorito_"+d,"scope_value",e,"ref_key",e],s,s)],s,y.b)),$async$Mr)
+case 3:case 1:return A.j(v,w)}})
+return A.k($async$Mr,w)}}
+A=c[0]
+B=c[230]
+C=a.updateHolder(c[218],C)
+var z=a.updateTypes([])
+var y={g:A.J("c"),b:A.J("@"),f:A.J("~")}};
+(a=>{a["JFkHuN0e6c4PFjoS1j8Y0RMKtlg="]=a.current})($__dart_deferred_initializers__);

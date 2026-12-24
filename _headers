@@ -57,6 +57,12 @@
 /favicon.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
+/splash-bg.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/splash-logo.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /leis/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Type: text/html; charset=utf-8

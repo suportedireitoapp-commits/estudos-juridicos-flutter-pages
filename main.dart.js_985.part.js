@@ -1,37 +1,10 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,B={
-aoE(d){var x=0,w=A.l(y.g),v,u,t,s
-var $async$aoE=A.h(function(e,f){if(e===1)return A.i(f,w)
-for(;;)switch(x){case 0:x=3
-return A.b(A.bk(),$async$aoE)
-case 3:u=f
-t=D.a2e()
-x=4
-return A.b(C.pC(u,d,t),$async$aoE)
-case 4:s=f
-v=A.bm(J.x(u.a,s))
-x=1
-break
-case 1:return A.j(v,w)}})
-return A.k($async$aoE,w)},
-Sx(d,e){var x=0,w=A.l(y.f),v,u,t
-var $async$Sx=A.h(function(f,g){if(f===1)return A.i(g,w)
-for(;;)switch(x){case 0:x=2
-return A.b(A.bk(),$async$Sx)
-case 2:v=g
-u=D.a2e()
-t=v
-x=4
-return A.b(C.pC(v,d,u),$async$Sx)
-case 4:x=3
-return A.b(t.aQ("String",g,e),$async$Sx)
-case 3:return A.j(null,w)}})
-return A.k($async$Sx,w)}},C,D
-J=c[1]
-A=c[0]
-B=a.updateHolder(c[84],B)
-C=c[221]
-D=c[226]
-var z=a.updateTypes([])
-var y={g:A.H("c?"),f:A.H("~")}};
-(a=>{a["vJIlMicMab9lGtyAg2MYNtRUttI="]=a.current})($__dart_deferred_initializers__);
+$__dart_deferred_initializers__.current=function(a,b,c,$){var B,A,C
+B=c[0]
+A=c[2]
+C=c[422]
+var z=a.updateTypes([]);(function constants(){C.a_t=new B.O(0,0,14,0)
+C.avJ=new B.o(!0,A.f,null,"PlayfairDisplay",null,null,15.5,A.E,A.bw,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+C.Ib=new B.o(!0,A.f,null,null,null,null,26,A.a9,null,null,null,null,1.15,null,null,null,null,null,null,null,null,null,null,null,null,null)
+C.awG=new B.o(!0,A.f,null,null,null,null,19,A.K,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["gDiUuxsubMv1NWNJP/n2dMaHTwM="]=a.current})($__dart_deferred_initializers__);
