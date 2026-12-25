@@ -1,24 +1,40 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,C={
-p5(d){var y,x,w,v,u,t=B.b.q(A.a7(d,"Art.","")),s=A.V("^(\\d+)(.*)$",!0,!1,!1,!1).bp(t)
-if(s==null)return d
-y=s.b
-x=y[1]
-x.toString
-w=A.b9(x,null)
-if(w==null)w=0
-x=y[2]
-x.toString
-v=B.b.q(x)
-u=w>=1&&w<=9&&!B.b.O(v,"\xba")?"\xba":""
-y=y[1]
-x=v.length===0?"":" "+v
-return"Art. "+A.n(y)+u+x},
-dMc(d){var y=A.V("\\s+",!0,!1,!1,!1),x=B.b.cI(B.b.q(A.a7(d,y," ")),A.V("^Art(?:igo)?\\.?\\s*\\d+(?:\\.\\d+)*\\s*[\xba\xb0o]?\\s*\\.?\\s*[-\u2013\u2014]?\\s*",!1,!1,!1,!1),"")
-y=A.V("\\s*\\((?:Reda\xe7\xe3o dada|Inclu\xedd[oa]|Acrescid[oa]|Revogad[oa]|Alterad[oa]|Vide|Regulamento|Nova reda\xe7\xe3o|Renumerad[oa])[^)]*\\)",!1,!1,!1,!1)
-return B.b.q(A.a7(x,y,""))}}
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,C,B={
+evS(){return new B.JZ(null)},
+JZ:function JZ(d){this.a=d},
+aTD:function aTD(){this.c=this.a=null},
+cF3:function cF3(d){this.a=d},
+eO0(d){var x=A.FN().aj("assets/"+d).n(0),w="joao-literal-"+C.b.gG(x)
+$.GV()
+$.ro().ra(w,new B.dIY(x),!0)
+return A.a86(null,C.rJ,w)},
+dIY:function dIY(d){this.a=d}},D
 A=c[0]
-B=c[2]
-C=a.updateHolder(c[153],C)
-var z=a.updateTypes([])};
-(a=>{a["0MiQ3p1X1u0mHBtq7fsGwQdUhOk="]=a.current})($__dart_deferred_initializers__);
+C=c[2]
+B=a.updateHolder(c[16],B)
+D=c[313]
+B.JZ.prototype={
+K(){return new B.aTD()}}
+B.aTD.prototype={
+A(d){var x=null,w=A.cZ(0,B.eO0("assets/animacoes/joao/index.html"),x,0,0,0),v=A.ab(d,C.bv,y.h).w
+return A.by(x,C.L,new A.aN(C.V,x,C.a_,C.v,A.a([w,A.bf(x,A.aX(!1,C.H,!0,x,new A.dL(new B.cF3(d),"Voltar",D.faJ),C.h,C.cK,0,x,x,C.b1,x,x,C.R),x,x,8,x,v.r.b+8,x)],y.e),x),x,x,x)}}
+var z=a.updateTypes([])
+B.cF3.prototype={
+$0(){return A.ad(this.a,!1).d7()},
+$S:0}
+B.dIY.prototype={
+$1(d){var x=A.bi6()
+x.src=this.a
+x.style.border="0"
+x.style.width="100%"
+x.style.height="100%"
+x.allow="autoplay"
+return x},
+$S:165};(function inheritance(){var x=a.inherit
+x(B.JZ,A.Y)
+x(B.aTD,A.a7)
+x(B.cF3,A.cm)
+x(B.dIY,A.c0)})()
+A.bE(b.typeUniverse,JSON.parse('{"JZ":{"Y":[],"m":[]},"aTD":{"a7":["JZ"]}}'))
+var y={e:A.K("q<m>"),h:A.K("d7")};(function constants(){D.faJ=new A.z("voltar-animacao-joao",A.K("z<c>"))})()};
+(a=>{a["Q8QvZv2Zv5uSXlJ4FMOEvPx9FXI="]=a.current})($__dart_deferred_initializers__);
