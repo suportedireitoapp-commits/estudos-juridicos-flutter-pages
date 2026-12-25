@@ -1,7 +1,8 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B={
-aDa(d,e,f,g,h){return new A.acH(f,new A.oR(g,h,d,e,!0,0,A.x5(),null),null)}}
-A=c[0]
-B=a.updateHolder(c[158],B)
-var z=a.updateTypes([])};
-(a=>{a["2nToQCLa/X3GIWoJwRcN5LHGuGI="]=a.current})($__dart_deferred_initializers__);
+$__dart_deferred_initializers__.current=function(a,b,c,$){var B,C,A
+B=c[0]
+C=c[2]
+A=c[505]
+var z=a.updateTypes([]);(function constants(){A.eff=new B.E("N\xe3o foi poss\xedvel abrir este link agora.",null,null,null,null,null,null,null,null,null,null)
+A.atN=new B.ef(A.eff,null,null,null,null,null,null,null,null,null,null,null,null,C.a9,!1,null,null,null,C.v,null)})()};
+(a=>{a["zDPb9UoE64AfnmUj3nDzx9Edaa8="]=a.current})($__dart_deferred_initializers__);
