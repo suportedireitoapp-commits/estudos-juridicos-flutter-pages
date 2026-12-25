@@ -1,6 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
 A=c[0]
-B=c[683]
-var z=a.updateTypes([]);(function constants(){B.qI=new A.O(16,14,16,16)})()};
-(a=>{a["Tn/j8mFoRJuC88Rm/cMuz9lcJrA="]=a.current})($__dart_deferred_initializers__);
+B=c[815]
+var z=a.updateTypes([]);(function constants(){B.a08=new A.O(20,10,20,10)})()};
+(a=>{a["FBrC/t+9XTKu0lBjKXzhJ6SU8N8="]=a.current})($__dart_deferred_initializers__);
