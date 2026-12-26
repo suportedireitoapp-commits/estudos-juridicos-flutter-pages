@@ -1,12 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var B,A
-B=c[0]
-A=c[777]
-var z=a.updateTypes([])
-var y={d:B.K("q<c>")};(function constants(){var x=a.makeConstList
-A.a5t=x(["A conduta estava proibida por lei? Se n\xe3o estava, n\xe3o h\xe1 crime.","A lei \xe9 anterior ao fato? Se veio depois, n\xe3o alcan\xe7a o que j\xe1 passou.","A pena estava prevista nessa lei? Se n\xe3o estava, n\xe3o h\xe1 pena a aplicar."],y.d)
-A.ael=x(["A lei nova deixou de considerar o fato crime? Se sim, a puni\xe7\xe3o acaba e os efeitos penais cessam.","A lei nova favorece o agente de outro modo? Se sim, ela se aplica ao fato anterior, mesmo com senten\xe7a final.","As duas respostas foram n\xe3o? Ent\xe3o continua valendo a lei antiga."],y.d)
-A.acr=x(["A lei era excepcional ou tempor\xe1ria? Se n\xe3o era, este artigo n\xe3o \xe9 o caminho.","O fato foi praticado durante a vig\xeancia dela? Se sim, ela se aplica mesmo depois do fim.","O fato foi depois do fim? Se foi, ela n\xe3o se aplica."],y.d)
-A.aeE=x(["Quando a pessoa agiu ou deixou de agir? Marque essa data, porque \xe9 ela que a lei considera.","O resultado aconteceu em outro dia? Mesmo que sim, n\xe3o troque a data por isso.","Nos dois casos, quem decide? O momento da conduta."],y.d)
-A.a5_=x(["O crime foi no territ\xf3rio nacional? Se sim, vale a lei brasileira.","Foi em navio ou avi\xe3o brasileiro na situa\xe7\xe3o do par\xe1grafo primeiro? Se sim, \xe9 extens\xe3o do territ\xf3rio.","Foi a bordo de estrangeiro privado aqui no Brasil? Se sim, vale pelo par\xe1grafo segundo."],y.d)})()};
-(a=>{a["aL/q5g2gWeK/AMkf+58aK0Gj+uE="]=a.current})($__dart_deferred_initializers__);
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
+A=c[0]
+B=c[598]
+var z=a.updateTypes([]);(function constants(){B.ax_=new A.E("Hor\xe1rio",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["ltARrT2rx7KbgjW7F6ks59ftB4w="]=a.current})($__dart_deferred_initializers__);
