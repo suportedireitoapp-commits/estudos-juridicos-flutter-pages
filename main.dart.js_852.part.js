@@ -1,7 +1,7 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,C
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
 A=c[0]
-B=c[2]
-C=c[260]
-var z=a.updateTypes([]);(function constants(){C.bi=new A.t(!0,B.a4,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["6LBo4zaZww5RTnGSG+mSePgP6hU="]=a.current})($__dart_deferred_initializers__);
+B=c[402]
+var z=a.updateTypes([]);(function constants(){var y=a.makeConstList
+B.FO=y(["Direito Penal"],A.G("o<c>"))})()};
+(a=>{a["ulAN6JrcXKijJF3k4O8Z1iRc2To="]=a.current})($__dart_deferred_initializers__);

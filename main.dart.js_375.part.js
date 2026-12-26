@@ -1,14 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,C={
-ps(){var x=0,w=A.l(y.b)
-var $async$ps=A.h(function(d,e){if(d===1)return A.i(e,w)
-for(;;)switch(x){case 0:x=2
-return A.b(B.fg.ei("HapticFeedback.vibrate","HapticFeedbackType.lightImpact",y.b),$async$ps)
-case 2:return A.j(null,w)}})
-return A.k($async$ps,w)}}
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
 A=c[0]
-B=c[2]
-C=a.updateHolder(c[201],C)
-var z=a.updateTypes([])
-var y={b:A.K("~")}};
-(a=>{a["ATuyvPoy3WKudx/xsiNYmemzSa8="]=a.current})($__dart_deferred_initializers__);
+B=c[995]
+var z=a.updateTypes([]);(function constants(){B.a14=new A.P(12,12,12,8)})()};
+(a=>{a["WhvEV64hkQ9p4aR+6AKCxIaKJ6c="]=a.current})($__dart_deferred_initializers__);
